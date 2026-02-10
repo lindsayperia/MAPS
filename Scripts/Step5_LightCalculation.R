@@ -12,12 +12,6 @@ library(broom)
 stations <- readRDS(here("Outputs", "STA_finallist.rds"))
 
 
-# make a new data frame called st_coord_10yr which only contains the coordinates for the stations
-#st_coord <- stations  %>% dplyr::select(DECLNG, DECLAT) %>% # keep columns DECLNG and DECLAT
- # rename (Long=DECLNG, Lat = DECLAT) # Rename the columns to Long and Lat
-# need to order the columns with longitude first, latitude second
-
-
 #############################################
 ### Import Nighttime Light Rasters ###
 
@@ -48,10 +42,6 @@ crs_NL <- crs(stackNL) # EPSG:4326 is the projection (+proj=longlat +datum=WGS84
 ##################################################################
 
 ### make the station locations into spatial points and set CRS as NAD83
-stlocs <- st_as_sf(st_coord, coords = c(1:2), crs="+proj=longlat +ellps=GRS80 +datum=NAD83 +no_defs +towgs84=0,0,0")
-class(stlocs)
-
-# using the terra package
 st_coord <- stations  %>% dplyr::select(DECLNG, DECLAT) %>% # keep columns DECLNG and DECLAT
   rename(lon=DECLNG, lat = DECLAT) # make a df of coordinates with columns lon and lat
 points <- vect(st_coord, crs ="EPSG:4269") # make the df into a vector and specify CRS as NAD83

@@ -207,7 +207,6 @@ BreedingTimeline <- BreedingTimeline %>%
   select(SPEC, DelayAvg) %>%
   mutate(DelayAvg = round(DelayAvg))
 
-BreedingTimeline_yr <- merge()
 
 # calculating 30 day decision window and longer temperature window
 ## CHANGE THIS TO USE ACTUAL DATES INSTEAD OF DAY OF YEAR
@@ -233,40 +232,3 @@ saveRDS(first_FY_timeline, here("Outputs", "FirstFY_final_LP.rds"))
 
 
 
-
-
-
-
-
-
-
-
-
-######## EXAMPLE OF HOW TO JOIN WITH CLIMATE DATA #######
-
-# make small data set to experiment with
-# keeping only STA 11101 and 11106 for 3 species
-subset <- FirstFY_final %>%
-  filter(STA %in% c("11101", "11106")) %>%
-  filter(SPEC %in% c("MGWA", "WIWA", "BCCH"))
-
-# import simulated precip data with daily values
-here()
-fakeprcp <- read.csv("fakeprcp.csv", header=T)
-head(fakeprcp) # you'll want your climate data in long format similar to this. This may require some wrangling steps not shown here
-str(fakeprcp) # the date column is stored as characters
-
-# get the mean precipitation for each species/station 
-example <- subset %>%
-  select(-DATE, -date_capture) %>% # remove capture date columns as these are no longer needed and could be confusing
-  left_join(fakeprcp, ., by = c("STA", "year"), relationship = "many-to-many") %>% # we expect a many-to-many relationship for this join
-  mutate( prcp_date = as.Date(date, format = "%Y-%m-%d"), # convert the climate dates to date format. This may need to be modified depending on the format of the date
-          prcp_dayofyr = yday(prcp_date), # get day of year (julian date) for the climate measurements
-          range = if_else(prcp_dayofyr < meandayofyr_capture &  # identify the range of climates dates to keep
-                            prcp_dayofyr >= meandayofyr_monthprior, 'keep', 'drop')) %>%
-  filter(range == "keep") %>% # remove all the dates that are not needed
-  group_by(STA, SPEC, year) %>% # group data
-  summarize(meanprcp = mean(prcp)) # calculate the mean precip within each year for each station/species
-# Note: you could also calculate total precip in the last step of this series of pipes, but I imagine for most temp related measures you'll want the mean
-
-# assuming you had all the years for each species/station, you could now use the "example" data frame to model change in climate over time
