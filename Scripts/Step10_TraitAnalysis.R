@@ -386,7 +386,7 @@ trait_plot2<-E1+geom_point(data=CTdat,aes(x=C.T,y=scalelight),color="steelblue",
                           panel.grid.minor = element_blank(), axis.line = element_line(colour = "black"),
                           axis.text.x = element_text(color = "black", size = 12),axis.text.y = element_text(color = "black", size = 12),
                           axis.title.x = element_text(color = "black", size = 12),axis.title.y = element_text(color = "black", size = 12))+geom_hline(yintercept=0, linetype="dashed", color = "gray", size=.6)+
-  labs(subtitle = "b")+ theme(plot.subtitle = element_text(face="bold", size = 14))
+  labs(subtitle = "(b)")+ theme(plot.subtitle = element_text(face="bold", size = 14))
 
 trait_plot2
 
@@ -420,8 +420,8 @@ trait_panel <- trait_plot1 + trait_plot2
 trait_panel
 
 # save
-ggsave(trait_panel, filename = "Fig5_TraitPanel.pdf", path = here("Figures"), width=20, height=12, units = "cm")
-ggsave(trait_panel, filename = "Fig5_TraitPanel.png", path = here("Figures"), width=20, height=12, units = "cm")
+ggsave(trait_panel, filename = "Fig5_TraitPanel.pdf", path = here("Figures"), width=24, height=10, units = "cm")
+ggsave(trait_panel, filename = "Fig5_TraitPanel.png", path = here("Figures"), width=24, height=10, units = "cm")
 
 
 ###############################################################################################################################################################
