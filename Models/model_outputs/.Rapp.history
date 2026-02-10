@@ -1,0 +1,2 @@
+load("/Users/lindsayperia/Documents/Cal Poly/Thesis/MAPS-Phenology/Models/model_outputs/BCCH_model_long.rds")
+load("/Users/lindsayperia/Documents/Cal Poly/Thesis/MAPS-Phenology/Models/model_outputs/AMRO_model_anom.rds")
