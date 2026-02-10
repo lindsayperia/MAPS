@@ -1,0 +1,21 @@
+﻿SPEC,Species,Best model,ELPDdifference,SEdifference,ModelDiff
+AMRO,American robin,Decision,7.8,3.2,7.8
+BCCH,Black-capped chickadee,Long-term,1.8,3.3,-1.8
+BEWR,Bewick’s wren,Decision,2.3,1.9,2.3
+CARW,Carolina wren,Long-term,0.4,1.7,-0.4
+COYE,Common yellowthroat,Long-term,1.8,2.4,-1.8
+DOWO,Downy woodpecker,Decision,0.6,1.8,0.6
+GRCA,Gray catbird,Long-term ,1.2,1.6,-1.2
+HOWR,House wren,Long-term ,6.4,3.6,-6.4
+MGWA,Magnolia warbler,Long-term,1.7,1.7,-1.7
+NOCA,Northern cardinal,Decision,0.8,1.3,0.8
+ORJU,Oregon junco,Long-term,4.8,3.2,-4.8
+OVEN,Ovenbird,Decision,0.8,2.1,0.8
+SOSP,Song sparrow,Long-term ,0.4,2.2,-0.4
+SWTH,Swainson’s thrush,Long-term ,1,2,-1
+TUTI,Tufted titmouse,Long-term,1.8,2.7,-1.8
+WIWA,Wilson’s warbler,Decision,1.6,2.8,1.6
+WOTH,Wood thrush,Decision,1.5,2.7,1.5
+YEWA,Yellow warbler,Decision,2.3,2.1,2.3
+AUWA,Audubon's warbler,Long-term,0.4,1.5,0.4
+LISP,Lincoln's sparrow,Decision,0.1,2.1,0.1
